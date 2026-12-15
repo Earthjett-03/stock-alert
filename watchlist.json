@@ -1,0 +1,30 @@
+{
+  "title": "สรุปราคาหุ้นและคริปโตประจำวัน",
+  "groups": [
+    {
+      "name": "🇹🇭 หุ้นไทย (SET)",
+      "items": [
+        { "symbol": "PTT.BK", "label": "PTT" },
+        { "symbol": "AOT.BK", "label": "AOT" },
+        { "symbol": "DELTA.BK", "label": "DELTA" },
+        { "symbol": "KBANK.BK", "label": "KBANK" }
+      ]
+    },
+    {
+      "name": "🇺🇸 หุ้นต่างประเทศ (US)",
+      "items": [
+        { "symbol": "NVDA", "label": "NVIDIA" },
+        { "symbol": "AAPL", "label": "Apple" },
+        { "symbol": "TSLA", "label": "Tesla" },
+        { "symbol": "MSFT", "label": "Microsoft" }
+      ]
+    },
+    {
+      "name": "🪙 คริปโต (Crypto)",
+      "items": [
+        { "symbol": "BTC-USD", "label": "Bitcoin" },
+        { "symbol": "ETH-USD", "label": "Ethereum" }
+      ]
+    }
+  ]
+}
