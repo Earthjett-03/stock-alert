@@ -2,6 +2,16 @@
   "title": "สรุปราคาหุ้นและคริปโตประจำวัน",
   "groups": [
     {
+      "name": "⭐ พอร์ตหุ้นสหรัฐฯ ของฉัน",
+      "items": [
+        { "symbol": "WMT", "label": "WMT (Walmart)" },
+        { "symbol": "RKLB", "label": "RKLB (Rocket Lab)" },
+        { "symbol": "MSTR", "label": "MSTR (Strategy)" },
+        { "symbol": "QTEX", "label": "QTEX" },
+        { "symbol": "BZAI", "label": "BZAI (Blaize)" }
+      ]
+    },
+    {
       "name": "🇹🇭 หุ้นไทย (SET)",
       "items": [
         { "symbol": "PTT.BK", "label": "PTT" },

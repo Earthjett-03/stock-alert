@@ -112,7 +112,8 @@ def build_message(config: dict) -> str:
                 sign = ""
 
             price_str = format_price(quote["price"], symbol)
-            change_str = f"{sign}{change:,.2f} ({sign}{pct:.2f}%)"
+            change_decimals = 4 if quote["price"] < 1 else 2
+            change_str = f"{sign}{change:,.{change_decimals}f} ({sign}{pct:.2f}%)"
             currency = html.escape(quote["currency"])
 
             lines.append(
