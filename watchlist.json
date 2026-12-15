@@ -1,5 +1,6 @@
 {
-  "title": "สรุปราคาหุ้นและคริปโตประจำวัน",
+  "title": "สรุปราคาหุ้น ทองคำ และคริปโตประจำวัน",
+  "show_thai_gold": true,
   "groups": [
     {
       "name": "⭐ พอร์ตหุ้นสหรัฐฯ ของฉัน",
@@ -9,6 +10,13 @@
         { "symbol": "MSTR", "label": "MSTR (Strategy)" },
         { "symbol": "QTEX", "label": "QTEX" },
         { "symbol": "BZAI", "label": "BZAI (Blaize)" }
+      ]
+    },
+    {
+      "name": "🥇 ทองคำโลก & ค่าเงิน",
+      "items": [
+        { "symbol": "GC=F", "label": "ทองคำโลก (Gold)" },
+        { "symbol": "THB=X", "label": "ค่าเงิน USD/THB" }
       ]
     },
     {

@@ -10,6 +10,7 @@ import requests
 import yfinance as yf
 
 BANGKOK_TZ = timezone(timedelta(hours=7))
+THAI_GOLD_API_URL = "https://api.chnwt.dev/thai-gold-api/latest"
 
 
 def load_watchlist(config_path: Path) -> dict:
@@ -33,6 +34,20 @@ def get_currency_unit(symbol: str, info_currency: str | None = None) -> str:
     if symbol.upper().endswith(".BK"):
         return "THB"
     return "USD"
+
+
+def fetch_thai_gold() -> dict | None:
+    try:
+        resp = requests.get(THAI_GOLD_API_URL, timeout=15)
+        if not resp.ok:
+            return None
+        data = resp.json()
+        if data.get("status") != "success":
+            return None
+        return data.get("response")
+    except Exception as exc:
+        print(f"[WARN] ดึงราคาทองคำไทยไม่สำเร็จ: {exc}", file=sys.stderr)
+        return None
 
 
 def fetch_quote(symbol: str) -> dict | None:
@@ -74,6 +89,32 @@ def fetch_quote(symbol: str) -> dict | None:
         return None
 
 
+def build_thai_gold_section() -> list[str]:
+    gold_data = fetch_thai_gold()
+    if not gold_data:
+        return []
+
+    price = gold_data.get("price", {})
+    gold_bar = price.get("gold_bar", {})
+    gold_ornament = price.get("gold", {})
+    update_date = html.escape(str(gold_data.get("update_date", "")))
+    update_time = html.escape(str(gold_data.get("update_time", "")))
+
+    bar_buy = html.escape(str(gold_bar.get("buy", "-")))
+    bar_sell = html.escape(str(gold_bar.get("sell", "-")))
+    orn_sell = html.escape(str(gold_ornament.get("sell", "-")))
+
+    section = [
+        "",
+        "<b>🇹🇭 ทองคำไทย 96.5% (สมาคมค้าทองคำ)</b>",
+        f"🔸 <b>ทองแท่ง</b>: รับซื้อ <code>{bar_buy}</code> | ขายออก <code>{bar_sell} THB</code>",
+        f"🔸 <b>รูปพรรณ</b>: ขายออก <code>{orn_sell} THB</code>",
+    ]
+    if update_date or update_time:
+        section.append(f"<i>({update_date} {update_time})</i>")
+    return section
+
+
 def build_message(config: dict) -> str:
     now_th = datetime.now(BANGKOK_TZ).strftime("%d/%m/%Y %H:%M น.")
     title = html.escape(config.get("title", "สรุปราคาหุ้นประจำวัน"))
@@ -82,6 +123,9 @@ def build_message(config: dict) -> str:
         f"📊 <b>{title}</b>",
         f"🕒 อัปเดต: <code>{now_th}</code>",
     ]
+
+    if config.get("show_thai_gold", False):
+        lines.extend(build_thai_gold_section())
 
     for group in config.get("groups", []):
         group_name = html.escape(group.get("name", "รายการ"))
@@ -140,7 +184,7 @@ def send_telegram_message(bot_token: str, chat_id: str, message: str) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="ส่งสรุปราคาหุ้นและคริปโตเข้า Telegram")
+    parser = argparse.ArgumentParser(description="ส่งสรุปราคาหุ้น ทองคำ และคริปโตเข้า Telegram")
     parser.add_argument(
         "--config",
         default="watchlist.json",
