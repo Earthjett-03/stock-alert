@@ -2,18 +2,18 @@ name: Daily Stock Price Telegram Alert
 
 on:
   schedule:
-    # GitHub Actions ใช้เวลา UTC (เวลาไทย = UTC+7)
-    # หลีกเลี่ยงนาทีที่ 00 เพราะคิว GitHub ทั่วโลกจะแน่นและอาจถูกข้าม (drop)
-    # 01:53 UTC = 08:53 น. เวลาไทย (รอบเช้า ทุกวัน)
-    - cron: "53 1 * * *"
-    # 05:37 UTC = 12:37 น. เวลาไทย (รอบพักเที่ยง ทุกวัน)
-    - cron: "37 5 * * *"
-    # 10:07 UTC = 17:07 น. เวลาไทย (รอบเย็นหลังตลาดไทยปิด ทุกวัน)
-    - cron: "7 10 * * *"
-    # 14:43 UTC = 21:43 น. เวลาไทย (รอบค่ำช่วงตลาดหุ้นสหรัฐฯ เปิด จันทร์-ศุกร์)
-    - cron: "43 14 * * 1-5"
+    # GitHub Actions uses UTC (Thailand = UTC+7)
+    # 01:53 UTC = 08:53 TH (Morning daily)
+    - cron: '53 1 * * *'
+    # 05:37 UTC = 12:37 TH (Midday daily)
+    - cron: '37 5 * * *'
+    # 07:23 UTC = 14:23 TH (Afternoon daily)
+    - cron: '23 7 * * *'
+    # 10:07 UTC = 17:07 TH (Evening after SET close daily)
+    - cron: '7 10 * * *'
+    # 14:43 UTC = 21:43 TH (US Market open Mon-Fri)
+    - cron: '43 14 * * 1-5'
 
-  # กดรันทดสอบด้วยตัวเองได้ทุกเมื่อจากแท็บ Actions บน GitHub
   workflow_dispatch:
 
 jobs:
@@ -26,8 +26,8 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-          cache: "pip"
+          python-version: '3.12'
+          cache: 'pip'
 
       - name: Install dependencies
         run: pip install -r requirements.txt
